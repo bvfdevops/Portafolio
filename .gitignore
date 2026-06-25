@@ -1,0 +1,12 @@
+# Proyecto QR (tiene su propio repositorio)
+Qr/
+
+# Dependencias
+node_modules/
+
+# Sistema / editor
+desktop.ini
+.DS_Store
+Thumbs.db
+.claude/
+.git.bak/
