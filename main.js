@@ -1,9 +1,14 @@
 (function () {
   "use strict";
 
-  // --- Render de proyectos desde projects.js -----------------------------
-  // Dibuja las tarjetas ANTES de consultar los elementos .reveal, para que
-  // el scroll-reveal las observe correctamente.
+  var motionOk =
+    typeof window.matchMedia === "function" &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ----------------------------------------------------------------
+     1. Render de proyectos desde projects.js
+     Se dibuja ANTES de observar los .reveal para que entren animados.
+  ----------------------------------------------------------------- */
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -17,84 +22,68 @@
   }
 
   function renderProjects() {
-    var grid = document.getElementById("projects-grid");
-    if (!grid || !Array.isArray(window.PORTFOLIO_PROJECTS)) return;
+    var list = document.getElementById("projects-list");
+    if (!list || !Array.isArray(window.PORTFOLIO_PROJECTS)) return;
 
-    var html = window.PORTFOLIO_PROJECTS.map(function (p, i) {
+    list.innerHTML = window.PORTFOLIO_PROJECTS.map(function (p, i) {
       var tags = (p.tags || [])
         .map(function (t) {
-          return "<span>" + escapeHtml(t) + "</span>";
+          return "<li>" + escapeHtml(t) + "</li>";
         })
         .join("");
 
-      var links = "";
-      if (p.url) {
-        links +=
-          '<a class="project-card__link font-mono" href="' +
+      var repo = p.repo
+        ? '<a class="project__link--repo" href="' +
+          escapeHtml(p.repo) +
+          '" target="_blank" rel="noopener noreferrer">Código <span class="project__arrow" aria-hidden="true">↗</span></a>'
+        : "";
+
+      var action = p.url
+        ? '<a class="project__link" href="' +
           escapeHtml(p.url) +
           '" target="_blank" rel="noopener noreferrer" aria-label="Abrir ' +
           escapeHtml(p.title) +
-          '">Ver sitio <span class="project-card__arrow" aria-hidden="true">↗</span></a>';
-      }
-      if (p.repo) {
-        links +=
-          '<a class="project-card__link project-card__link--repo font-mono" href="' +
-          escapeHtml(p.repo) +
-          '" target="_blank" rel="noopener noreferrer" aria-label="Ver código de ' +
-          escapeHtml(p.title) +
-          '">Código <span class="project-card__arrow" aria-hidden="true">↗</span></a>';
-      }
-      if (!links) {
-        links =
-          '<span class="project-card__status font-mono">' +
+          '">Ver sitio <span class="project__arrow" aria-hidden="true">↗</span></a>'
+        : '<span class="project__status">' +
           escapeHtml(p.status || "En preparación") +
           "</span>";
-      }
 
       return (
-        '<article class="project-card card reveal">' +
-        '<span class="project-card__num font-mono">' +
-        pad2(i + 1) +
-        "</span>" +
-        '<h3 class="project-card__title">' +
-        escapeHtml(p.title || "") +
-        "</h3>" +
-        '<p class="project-card__desc">' +
-        escapeHtml(p.desc || "") +
-        "</p>" +
-        '<div class="project-card__tags font-mono">' +
-        tags +
+        '<article class="project reveal">' +
+        '<div class="project__num">' + pad2(i + 1) + "</div>" +
+        '<div class="project__body">' +
+        '<h3 class="project__title">' + escapeHtml(p.title || "") + "</h3>" +
+        '<p class="project__desc">' + escapeHtml(p.desc || "") + "</p>" +
+        '<ul class="project__tags">' + tags + "</ul>" +
+        repo +
         "</div>" +
-        '<div class="project-card__links">' +
-        links +
-        "</div>" +
+        '<div class="project__action">' + action + "</div>" +
         "</article>"
       );
     }).join("");
-
-    grid.innerHTML = html;
   }
 
   renderProjects();
 
-  var header = document.querySelector(".site-header");
-  var navToggle = document.querySelector(".nav__toggle");
+  /* ----------------------------------------------------------------
+     2. Menú móvil (índice)
+  ----------------------------------------------------------------- */
+  var toggle = document.querySelector(".masthead__toggle");
   var navMenu = document.getElementById("nav-menu");
-  var navLinks = document.querySelectorAll(".nav__link");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
 
   function closeNav() {
-    if (!navMenu || !navToggle) return;
+    if (!navMenu || !toggle) return;
     navMenu.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-expanded", "false");
   }
 
-  if (navToggle && navMenu) {
-    navToggle.addEventListener("click", function () {
+  if (toggle && navMenu) {
+    toggle.addEventListener("click", function () {
       var open = !navMenu.classList.contains("is-open");
       navMenu.classList.toggle("is-open", open);
-      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-
     navLinks.forEach(function (link) {
       link.addEventListener("click", closeNav);
     });
@@ -104,24 +93,20 @@
     if (e.key === "Escape") closeNav();
   });
 
+  /* ----------------------------------------------------------------
+     3. Scroll reveal (individuales y grupos escalonados)
+  ----------------------------------------------------------------- */
   var revealEls = document.querySelectorAll(".reveal");
   var revealGroups = document.querySelectorAll(".reveal-group");
 
-  var motionOk =
-    typeof window.matchMedia === "function" &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function showAll() {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+    revealGroups.forEach(function (g) { g.classList.add("is-visible"); });
+  }
 
-  function observeReveal() {
-    if (!motionOk || typeof IntersectionObserver === "undefined") {
-      revealEls.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      revealGroups.forEach(function (g) {
-        g.classList.add("is-visible");
-      });
-      return;
-    }
-
+  if (!motionOk || typeof IntersectionObserver === "undefined") {
+    showAll();
+  } else {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -130,85 +115,61 @@
           io.unobserve(entry.target);
         });
       },
-      { root: null, rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+      { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.14 }
     );
 
     revealEls.forEach(function (el) {
       if (el.closest(".reveal-group")) return;
       io.observe(el);
     });
-
-    revealGroups.forEach(function (group) {
-      io.observe(group);
-    });
+    revealGroups.forEach(function (g) { io.observe(g); });
   }
 
-  observeReveal();
+  /* ----------------------------------------------------------------
+     4. Entrada de portada al cargar
+  ----------------------------------------------------------------- */
+  window.requestAnimationFrame(function () {
+    document.body.classList.add("is-ready");
+  });
 
-  var skillFills = document.querySelectorAll(".skill-bar__fill");
-
-  function animateSkillBars() {
-    if (!motionOk || typeof IntersectionObserver === "undefined") {
-      skillFills.forEach(function (fill) {
-        var t = fill.getAttribute("data-target");
-        if (t) fill.style.width = t + "%";
-        fill.classList.add("is-animated");
+  /* ----------------------------------------------------------------
+     5. Hover magnético en las filas de proyecto (sutil)
+  ----------------------------------------------------------------- */
+  if (motionOk && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".project").forEach(function (row) {
+      var num = row.querySelector(".project__num");
+      row.addEventListener("mousemove", function (e) {
+        var rect = row.getBoundingClientRect();
+        var rel = (e.clientX - rect.left) / rect.width - 0.5;
+        if (num) num.style.transform = "translateX(" + rel * 10 + "px)";
       });
-      return;
-    }
-
-    var skillIo = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var fill = entry.target;
-          var target = fill.getAttribute("data-target");
-          if (target) {
-            requestAnimationFrame(function () {
-              fill.style.width = target + "%";
-            });
-          }
-          fill.classList.add("is-animated");
-          skillIo.unobserve(fill);
-        });
-      },
-      { root: null, rootMargin: "0px", threshold: 0.2 }
-    );
-
-    skillFills.forEach(function (fill) {
-      skillIo.observe(fill);
+      row.addEventListener("mouseleave", function () {
+        if (num) num.style.transform = "";
+      });
     });
   }
 
-  animateSkillBars();
-
+  /* ----------------------------------------------------------------
+     6. Nav activa según sección visible
+  ----------------------------------------------------------------- */
   var sectionIds = ["inicio", "sobre-mi", "proyectos", "habilidades", "contacto"];
   var sections = sectionIds
-    .map(function (id) {
-      return document.getElementById(id);
-    })
+    .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
+  var header = document.querySelector(".masthead");
 
   function updateActiveNav() {
-    if (sections.length === 0) return;
+    if (!sections.length) return;
     var scrollPos = window.scrollY + (header ? header.offsetHeight + 24 : 80);
     var current = sections[0].id;
-
     for (var i = sections.length - 1; i >= 0; i--) {
-      var sec = sections[i];
-      if (sec.offsetTop <= scrollPos) {
-        current = sec.id;
+      if (sections[i].offsetTop <= scrollPos) {
+        current = sections[i].id;
         break;
       }
     }
-
     navLinks.forEach(function (link) {
-      var href = link.getAttribute("href");
-      if (href === "#" + current) {
-        link.classList.add("is-active");
-      } else {
-        link.classList.remove("is-active");
-      }
+      link.classList.toggle("is-active", link.getAttribute("href") === "#" + current);
     });
   }
 
@@ -226,7 +187,5 @@
     },
     { passive: true }
   );
-
   updateActiveNav();
-
 })();

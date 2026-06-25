@@ -3,142 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benjamín Vilches — Ingeniería en Informática</title>
+  <title>Benjamín Vilches — Portafolio · Ingeniería en Informática</title>
+  <meta name="description" content="Portafolio de Benjamín Vilches, desarrollador de software e Ingeniería en Informática (Duoc UC). Proyectos web y soluciones a medida." />
   <link rel="icon" href="assets/logo_sin_fondo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav" aria-label="Principal">
-      <a class="nav__brand" href="#inicio" aria-label="Benjamín Vilches, ir al inicio">
-        <img class="nav__brand-logo" src="assets/logo_sin_fondo.png" alt="" width="120" height="80" decoding="async" />
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__brand" href="#inicio" aria-label="Benjamín Vilches, ir al inicio">
+        <span class="masthead__monogram">BV</span>
+        <span class="masthead__name font-mono">Benjamín Vilches</span>
       </a>
-      <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-label font-mono">Menú</span>
+      <button type="button" class="masthead__toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="masthead__toggle-label font-mono">Índice</span>
+        <span class="masthead__toggle-bars" aria-hidden="true"><span></span><span></span></span>
       </button>
-      <ul id="nav-menu" class="nav__links">
-        <li><a class="font-mono nav__link" href="#inicio">Inicio</a></li>
-        <li><a class="font-mono nav__link" href="#sobre-mi">Sobre mí</a></li>
-        <li><a class="font-mono nav__link" href="#proyectos">Proyectos</a></li>
-        <li><a class="font-mono nav__link" href="#habilidades">Habilidades</a></li>
-        <li><a class="font-mono nav__link" href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
+      <nav aria-label="Principal">
+        <ul id="nav-menu" class="nav">
+          <li><a class="nav__link font-mono" href="#sobre-mi"><span class="nav__num">01</span> Sobre mí</a></li>
+          <li><a class="nav__link font-mono" href="#proyectos"><span class="nav__num">02</span> Proyectos</a></li>
+          <li><a class="nav__link font-mono" href="#habilidades"><span class="nav__num">03</span> Habilidades</a></li>
+          <li><a class="nav__link font-mono" href="#contacto"><span class="nav__num">04</span> Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="inicio" class="section hero">
-      <div class="hero__inner reveal">
-        <p class="hero__eyebrow font-mono">Ingeniería en Informática · Duoc UC</p>
-        <h1 class="hero__title">Benjamín Vilches</h1>
-        <p class="hero__subtitle">
-          Estudiante en etapa final de la carrera, con foco en desarrollo de software,
-          bases de datos y soluciones alineadas a requerimientos reales del entorno profesional.
+    <!-- ============ PORTADA ============ -->
+    <section id="inicio" class="cover">
+      <div class="container">
+        <p class="cover__kicker font-mono">Portafolio · Edición 2026</p>
+        <h1 class="cover__title">
+          <span class="cover__title-line">Benjamín</span>
+          <span class="cover__title-line cover__title-line--accent">Vilches</span>
+        </h1>
+        <p class="cover__lede">
+          Desarrollador de software e Ingeniería en Informática. Diseño y construyo sitios
+          y aplicaciones web pensados en resultados reales del negocio.
         </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary font-mono" href="#proyectos">Ver proyectos</a>
-          <a class="btn btn--ghost font-mono" href="#contacto">Contáctame</a>
+        <dl class="cover__meta font-mono">
+          <div class="cover__meta-item">
+            <dt>Disciplina</dt>
+            <dd>Desarrollo web</dd>
+          </div>
+          <div class="cover__meta-item">
+            <dt>Formación</dt>
+            <dd>Duoc UC · Santiago</dd>
+          </div>
+          <div class="cover__meta-item">
+            <dt>Estado</dt>
+            <dd>Disponible</dd>
+          </div>
+        </dl>
+        <div class="cover__actions">
+          <a class="btn btn--solid font-mono" href="#proyectos">Ver proyectos</a>
+          <a class="btn btn--line font-mono" href="#contacto">Contáctame</a>
         </div>
       </div>
+      <a class="cover__scroll font-mono" href="#sobre-mi" aria-label="Bajar a Sobre mí">Desliza ↓</a>
     </section>
 
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track font-mono">
+        <span>Desarrollo Web</span><span class="ticker__star">✦</span>
+        <span>Aplicaciones a Medida</span><span class="ticker__star">✦</span>
+        <span>UI &amp; Front-end</span><span class="ticker__star">✦</span>
+        <span>Bases de Datos</span><span class="ticker__star">✦</span>
+        <span>Soluciones Reales</span><span class="ticker__star">✦</span>
+        <span>Desarrollo Web</span><span class="ticker__star">✦</span>
+        <span>Aplicaciones a Medida</span><span class="ticker__star">✦</span>
+        <span>UI &amp; Front-end</span><span class="ticker__star">✦</span>
+        <span>Bases de Datos</span><span class="ticker__star">✦</span>
+        <span>Soluciones Reales</span><span class="ticker__star">✦</span>
+      </div>
+    </div>
+
+    <!-- ============ SOBRE MÍ ============ -->
     <section id="sobre-mi" class="section about">
       <div class="container">
-        <h2 class="section__title reveal">Sobre mí</h2>
-        <p class="about__text reveal">
-          Soy estudiante de Ingeniería en Informática (cuarto año, Duoc UC, Santiago) con
-          experiencia en desarrollo de software y nociones de gestión de proyectos. Finalicé
-          con éxito mi proyecto de título, orientado a implementar soluciones tecnológicas
-          acordes a necesidades reales. Me considero responsable y proactivo, con facilidad
-          para el trabajo en equipo y mucha motivación por seguir aprendiendo. Manejo Excel
-          a nivel básico, Python, desarrollo web y consultas en MySQL.
-        </p>
-      </div>
-    </section>
-
-    <section id="proyectos" class="section projects">
-      <div class="container">
-        <h2 class="section__title reveal">Proyectos</h2>
-        <div class="projects__grid grid reveal-group" id="projects-grid">
-          <!-- Las tarjetas se generan automáticamente desde projects.js -->
+        <header class="section-head reveal">
+          <span class="section-head__index font-mono">01</span>
+          <h2 class="section-head__title">Sobre mí</h2>
+        </header>
+        <div class="about__grid">
+          <p class="about__lead reveal">
+            Estudiante en etapa final de Ingeniería en Informática, con foco en desarrollo
+            de software, bases de datos y soluciones alineadas a requerimientos reales.
+          </p>
+          <p class="about__text reveal">
+            Soy estudiante de cuarto año (Duoc UC, Santiago) con experiencia en desarrollo
+            de software y nociones de gestión de proyectos. Finalicé con éxito mi proyecto
+            de título, orientado a implementar soluciones tecnológicas acordes a necesidades
+            reales. Me considero responsable y proactivo, con facilidad para el trabajo en
+            equipo y mucha motivación por seguir aprendiendo. Manejo Python, desarrollo web,
+            consultas en MySQL y Excel a nivel básico.
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- ============ PROYECTOS ============ -->
+    <section id="proyectos" class="section work">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-head__index font-mono">02</span>
+          <h2 class="section-head__title">Proyectos</h2>
+          <p class="section-head__note font-mono">Selección de trabajos recientes</p>
+        </header>
+        <div class="work__list reveal-group" id="projects-list">
+          <!-- Las entradas se generan automáticamente desde projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HABILIDADES ============ -->
     <section id="habilidades" class="section skills">
       <div class="container">
-        <h2 class="section__title reveal">Habilidades y Conocimientos</h2>
-        <div class="skills__layout reveal-group">
-          <div class="skill-category card reveal">
-            <h3 class="skill-category__title font-mono">Frontend</h3>
-            <ul class="skill-list">
-              <li class="skill-item">React + TypeScript</li>
-              <li class="skill-item">Vite + TailwindCSS</li>
-              <li class="skill-item">React Router / TanStack Query</li>
+        <header class="section-head reveal">
+          <span class="section-head__index font-mono">03</span>
+          <h2 class="section-head__title">Habilidades</h2>
+        </header>
+        <div class="skills__grid reveal-group">
+          <div class="skill reveal">
+            <h3 class="skill__title font-mono">Frontend</h3>
+            <ul class="skill__list">
+              <li>React + TypeScript</li>
+              <li>Next.js · Vite</li>
+              <li>Tailwind CSS</li>
+              <li>HTML / CSS / JS</li>
             </ul>
           </div>
-          <div class="skill-category card reveal">
-            <h3 class="skill-category__title font-mono">Backend</h3>
-            <ul class="skill-list">
-              <li class="skill-item">Node.js + Express + TypeScript</li>
-              <li class="skill-item">JWT / bcrypt / RBAC</li>
-              <li class="skill-item">PostgreSQL + Prisma ORM</li>
+          <div class="skill reveal">
+            <h3 class="skill__title font-mono">Backend</h3>
+            <ul class="skill__list">
+              <li>Node.js + Express</li>
+              <li>JWT / bcrypt / RBAC</li>
+              <li>PostgreSQL + Prisma</li>
+              <li>MySQL · Python</li>
             </ul>
           </div>
-          <div class="skill-category card reveal">
-            <h3 class="skill-category__title font-mono">DevOps</h3>
-            <ul class="skill-list">
-              <li class="skill-item">Vercel / Railway / Render</li>
-              <li class="skill-item">Neon / Supabase / Cloudinary</li>
-              <li class="skill-item">Winston / PDFKit / ExcelJS</li>
+          <div class="skill reveal">
+            <h3 class="skill__title font-mono">Herramientas</h3>
+            <ul class="skill__list">
+              <li>Vercel · Netlify</li>
+              <li>Git / GitHub</li>
+              <li>Railway · Render</li>
+              <li>Supabase · Neon</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ============ CONTACTO ============ -->
     <section id="contacto" class="section contact">
       <div class="container">
-        <h2 class="section__title reveal">Contacto</h2>
-        <div class="contact__grid reveal-group">
-          <div class="contact__links card reveal">
-            <p class="contact__intro">
-              Disponibilidad inmediata. Santiago, Chile. Escríbeme para prácticas, proyectos o
-              oportunidades de desarrollo.
-            </p>
-            <ul class="contact__list">
-              <li>
-                <span class="contact__label font-mono">Email</span>
-                <a href="mailto:b.vilchesf@gmail.com">b.vilchesf@gmail.com</a>
-              </li>
-              <li>
-                <span class="contact__label font-mono">Teléfono</span>
-                <a href="tel:+56950306560">+56 9 5030 6560</a>
-              </li>
-              <li>
-                <span class="contact__label font-mono">LinkedIn</span>
-                <a href="https://www.linkedin.com/in/benjamin-vilches-888137254/" target="_blank" rel="noopener noreferrer">Perfil de LinkedIn</a>
-              </li>
-              <li>
-                <span class="contact__label font-mono">GitHub</span>
-                <a href="https://github.com/Inc0gnite" target="_blank" rel="noopener noreferrer">Usuario de GitHub</a>
-              </li>
-            </ul>
-          </div>
+        <header class="section-head reveal">
+          <span class="section-head__index font-mono">04</span>
+          <h2 class="section-head__title">Contacto</h2>
+        </header>
+        <div class="contact__grid">
+          <p class="contact__lead reveal">
+            Disponibilidad inmediata en Santiago, Chile. Escríbeme para prácticas,
+            proyectos u oportunidades de desarrollo.
+          </p>
+          <ul class="contact__list reveal-group">
+            <li class="contact__item reveal">
+              <span class="contact__label font-mono">Email</span>
+              <a class="contact__value" href="mailto:b.vilchesf@gmail.com">b.vilchesf@gmail.com</a>
+            </li>
+            <li class="contact__item reveal">
+              <span class="contact__label font-mono">Teléfono</span>
+              <a class="contact__value" href="tel:+56950306560">+56 9 5030 6560</a>
+            </li>
+            <li class="contact__item reveal">
+              <span class="contact__label font-mono">LinkedIn</span>
+              <a class="contact__value" href="https://www.linkedin.com/in/benjamin-vilches-888137254/" target="_blank" rel="noopener noreferrer">/in/benjamin-vilches</a>
+            </li>
+            <li class="contact__item reveal">
+              <span class="contact__label font-mono">GitHub</span>
+              <a class="contact__value" href="https://github.com/Inc0gnite" target="_blank" rel="noopener noreferrer">@Inc0gnite</a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="font-mono footer__copy">© 2026 Benjamín Vilches. Todos los derechos reservados.</p>
-      <a class="font-mono footer__top" href="#inicio">Volver arriba</a>
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <span class="colophon__brand font-mono">Benjamín Vilches</span>
+      <span class="colophon__copy font-mono">© 2026 · Todos los derechos reservados</span>
+      <a class="colophon__top font-mono" href="#inicio">Volver arriba ↑</a>
     </div>
   </footer>
 
